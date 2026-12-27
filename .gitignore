@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.spec
+*.exe
+*.build/
+*.dist/
+*.onefile-build/
+
+# данные программы
+ytmediaforge_config.json
+grabber_combine_config.json
+history.txt
+Video/
+Audio/
+Cuts/
+Merged/
+Loops/
+sounds/
+plugins/
+*.dll
