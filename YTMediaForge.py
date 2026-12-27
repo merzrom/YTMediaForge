@@ -27,6 +27,13 @@ ttkbootstrap больше не нужен.
 
 Версия: v68
 Изменения v68:
+  - Окно со свёрнутыми областями после запуска было ниже содержимого («Параметры» уезжали под
+    край, пока их не развернуть/свернуть): заголовок карточки переносился на 2 строки уже
+    после замера высоты, а «отпечаток» раскладки записывался с новой высотой - пересчёт не
+    запускался. Теперь отпечаток - с измеренной высотой, перенос замечается и окно
+    подрастает. Подсказка в карточке короче: «Вставьте ссылку в поле сверху».
+    Первый запуск (нет конфига): окно минимальной ширины (960), Параметры, Задачи и Лог
+    свёрнуты - высота минимальная.
   - Английский интерфейс. Язык - Настройки → Интерфейс → «Язык / Language»: Авто (по языку
     Windows: русский, украинский, белорусский - русский, иначе английский), Русский, English.
     Меняется после перезапуска (программа предлагает перезапуститься сама). Значения
@@ -686,7 +693,7 @@ EN = {
     "Скачиваю {0}": "Downloading {0}",
     "Вставьте ссылку (Ctrl+V) - Enter для анализа": "Paste a link (Ctrl+V) - Enter to analyze",
     "нет превью": "no preview",
-    "Вставьте ссылку в поле сверху и нажмите Enter (или 🔍)": "Paste a link into the field above and press Enter (or 🔍)",
+    "Вставьте ссылку в поле сверху": "Paste a link into the field above",
     "Анализ покажет форматы, субтитры и превью. Скачивать можно и без него.": "Analysis shows formats, subtitles and preview. You can download without it too.",
     "💾 Список .txt": "💾 List .txt",
     "🎬 По одному": "🎬 One by one",
@@ -1114,7 +1121,7 @@ CHAPTER_LINE_RE = re.compile(r"^(\d{1,2}:\d{2}(?::\d{2})?)\s+(.+)$")
 YT_DL_PROGRESS_RE = re.compile(r"^\[download\]\s+[\d.]+%")
 
 DEFAULT_CONFIG = {
-    "geometry": "1120x960",
+    "geometry": "960x600",
     "ui_lang": "auto",
     "ytdlp_path": "",
     "ffmpeg_path": "",
@@ -1129,11 +1136,11 @@ DEFAULT_CONFIG = {
     "auto_analyze": True,
     "channel_streams": True,
     "topmost": False,
-    "params_open": True,
+    "params_open": False,
     "pl_list_open": True,
     "card_open": True,
-    "jobs_open": True,
-    "log_open": True,
+    "jobs_open": False,
+    "log_open": False,
     "heights": {},           # высоты областей: jobs, log, pl, player
     "detached": {},          # «Задачи» / «Лог» в отдельных окнах
     "detached_geom": {},
@@ -3594,9 +3601,9 @@ class YTMediaForgeApp(tk.Tk):
         # высота окна считается по содержимому - из конфига берутся ширина и место
         m = re.match(r"(\d+)x\d+(\+-?\d+\+-?\d+)?", self.cfg.get("geometry") or "")
         try:
-            self.geometry(f"{m.group(1)}x700{m.group(2) or ''}" if m else "1120x700")
+            self.geometry(f"{m.group(1)}x600{m.group(2) or ''}" if m else "960x600")
         except tk.TclError:
-            self.geometry("1120x700")
+            self.geometry("960x600")
         if not set_app_icon(self):
             set_exe_icon(self)
         apply_dark_titlebar(self)
@@ -4267,7 +4274,13 @@ class YTMediaForgeApp(tk.Tk):
                 self.minsize(960, max(150, minh))
                 self.maxsize(sw, cap if target else H)
             self.update_idletasks()
-            self._sig = self._layout_sig()
+            # высота вкладки - та, что измерена выше (nat). Если содержимое успело измениться
+            # уже после замера (заголовок карточки перенёсся на 2 строки, когда стала известна
+            # ширина), «отпечаток» с новой высотой скрыл бы это от _layout_watch - и вкладка
+            # осталась бы ниже содержимого («Параметры» уезжали под край)
+            sig = list(self._layout_sig())
+            sig[1] = nat
+            self._sig = tuple(sig)
         except tk.TclError:
             pass
         finally:
@@ -4668,7 +4681,7 @@ class YTMediaForgeApp(tk.Tk):
             finally:
                 m.grab_release()
         self.t_log.bind("<Button-3>", show)
-        self.log_open = bool(self.cfg.get("log_open", True))
+        self.log_open = bool(self.cfg.get("log_open", False))
         self._apply_log_open()
 
     LOG_COLORS = {"info": FG, "ok": OK_C, "warn": WARN_C, "err": ERR_C, "dim": FG_DIM,
@@ -4856,7 +4869,7 @@ class YTMediaForgeApp(tk.Tk):
             finally:
                 m.grab_release()
         self.jtree.bind("<Button-3>", show)
-        self.jobs_open = bool(self.cfg.get("jobs_open", True))
+        self.jobs_open = bool(self.cfg.get("jobs_open", False))
         self._apply_jobs_open()
 
     def _apply_jobs_open(self):
@@ -6175,7 +6188,7 @@ class YTMediaForgeApp(tk.Tk):
             w.bind("<Button-1>", lambda e: None if self.card_open else self._set_fold("card", True))
         Tooltip(self.card_fold, T("Свернуть / развернуть превью и описание"))
         self.l_title = tk.Label(thead, bg=BG2, fg=FG, font=self.f_title, anchor="w", justify="left",
-                                text=T("Вставьте ссылку в поле сверху и нажмите Enter (или 🔍)"))
+                                text=T("Вставьте ссылку в поле сверху"))
         self.l_title.pack(side="left", fill="x", expand=True)
         self.l_title.bind("<Button-1>", lambda e: None if self.card_open else self._set_fold("card", True))
         self.l_meta = tk.Label(info, bg=BG2, fg=FG_DIM, anchor="w", justify="left",
@@ -6358,7 +6371,7 @@ class YTMediaForgeApp(tk.Tk):
         self.dl_range.frame.grid(row=4, column=0, columnspan=2, sticky="ew", pady=(6, 2))
         for cb in (self.cb_codec, self.cb_acodec, self.cb_cont, self.cb_afmt, self.cb_q):
             cb.bind("<<ComboboxSelected>>", lambda e: self._update_size(), add="+")
-        self.params_open = bool(self.cfg.get("params_open", True))
+        self.params_open = bool(self.cfg.get("params_open", False))
         self._apply_params_open()
 
         # --- кнопки ---
