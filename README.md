@@ -5,14 +5,15 @@
 A dark Python/tkinter front end for [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [FFmpeg](https://ffmpeg.org/): download video and audio from YouTube, VK and any other site yt-dlp supports, watch in a built-in player, and process the results — cut, extract mp3 and frames, merge, loop, tag playlists. A single file, `YTMediaForge.py`, with an English and Russian interface, made for Windows. Before v62 the program was called GrabberCombine.
 
 <p align="center">
-  <img src="screenshots/main.png" width="48%" alt="Main window">
-  <img src="screenshots/playlist-one.png" width="48%" alt="Playlist in a separate window, «One by one» mode">
+  <img src="screenshots/main-en.png" width="48%" alt="Main window">
+  <img src="screenshots/settings-en.png" width="44%" alt="Settings">
 </p>
 <p align="center">
-  <img src="screenshots/playlist-player.png" width="70%" alt="Playlist and player in separate windows">
+  <img src="screenshots/playlist-one.png" width="48%" alt="Playlist in a separate window, «One by one» mode">
+  <img src="screenshots/playlist-player.png" width="48%" alt="Playlist and player in separate windows">
 </p>
 
-*Screenshots show the Russian interface.*
+*The two playlist screenshots show the Russian interface.*
 
 ## Features
 

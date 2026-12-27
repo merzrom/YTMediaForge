@@ -6,10 +6,11 @@
 
 <p align="center">
   <img src="screenshots/main.png" width="48%" alt="Главное окно">
-  <img src="screenshots/playlist-one.png" width="48%" alt="Плейлист в отдельном окне, режим «По одному»">
+  <img src="screenshots/settings.png" width="44%" alt="Настройки">
 </p>
 <p align="center">
-  <img src="screenshots/playlist-player.png" width="70%" alt="Плейлист и плеер в отдельных окнах">
+  <img src="screenshots/playlist-one.png" width="48%" alt="Плейлист в отдельном окне, режим «По одному»">
+  <img src="screenshots/playlist-player.png" width="48%" alt="Плейлист и плеер в отдельных окнах">
 </p>
 
 ## Возможности
