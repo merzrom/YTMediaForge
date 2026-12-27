@@ -32,6 +32,7 @@ A dark Python/tkinter front end for [yt-dlp](https://github.com/yt-dlp/yt-dlp) a
 - **Download history** with search.
 
 ### Built-in player (VLC)
+- Requires **VLC 64-bit** installed (or `libvlc.dll`, `libvlccore.dll` and the `plugins` folder next to the program); without it everything else works, only the player is disabled.
 - Stream a video right in the card, in a separate window or full screen; choose the quality.
 - Save the current frame as PNG (`S` key).
 
@@ -70,7 +71,15 @@ pip install -r requirements.txt
 | `psutil` | pausing downloads |
 | `pillow` | faster previews (without it ffmpeg makes them) |
 
-## Running
+## Ready-made exe
+
+1. Download `YTMediaForge_v68.exe` from [Releases](https://github.com/merzrom/YTMediaForge/releases) and put it in its own folder — settings, history and downloads are kept next to it.
+2. On first run open **Settings → Programs** and press **⬇ Download** for yt-dlp, ffmpeg and Deno (or put `yt-dlp.exe`, `ffmpeg.exe`, `ffprobe.exe`, `deno.exe` next to the exe). Python is not needed.
+3. For the built-in player install **VLC 64-bit**.
+
+The exe is not code-signed, so Windows SmartScreen or an antivirus may warn about it: **More info → Run anyway**, or build it yourself (see below). The SHA-256 is given in the release description.
+
+## Running from source
 
 ```
 python YTMediaForge.py
